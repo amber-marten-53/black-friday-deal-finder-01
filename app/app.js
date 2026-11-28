@@ -82,14 +82,17 @@ function readUrlState() {
 }
 
 function syncControls() {
-  for (const [field, control] of Object.entries(controls)) control.value = state[field];
+  for (const [field, control] of Object.entries(controls)) {
+    if (control.value !== state[field]) control.value = state[field];
+  }
 }
 
 function writeUrlState(replace) {
   const params = new URLSearchParams();
   const defaults = defaultState();
   for (const key of Object.keys(defaults)) {
-    if (state[key] !== defaults[key]) params.set(key, state[key]);
+    const value = key === 'q' ? state[key].trim() : state[key];
+    if (value !== defaults[key]) params.set(key, value);
   }
   const query = params.toString();
   const target = location.pathname + (query ? '?' + query : '') + location.hash;
@@ -176,7 +179,7 @@ function renderCard(offer) {
 function renderActiveFilters() {
   activeFilters.replaceChildren();
   const labels = {
-    q: state.q ? `Search: ${state.q}` : '',
+    q: state.q.trim() ? `Search: ${state.q.trim()}` : '',
     category: state.category,
     store: state.store,
     discount: state.discount === '0' ? '' : `${state.discount}%+ discount`,
@@ -193,9 +196,13 @@ function renderActiveFilters() {
     chip.addEventListener('click', () => {
       state[field] = defaultState()[field];
       updateView();
+      const target = controls[field] || document.querySelector('#reset');
+      (target.getClientRects().length ? target : document.querySelector('#mobile-filter-toggle')).focus();
     });
     activeFilters.append(chip);
   }
+  const count = Object.values(labels).filter(Boolean).length;
+  document.querySelector('#mobile-filter-label').textContent = count ? `Filter offers (${count} active)` : 'Filter offers';
 }
 
 function renderResults() {
@@ -227,12 +234,17 @@ function connectControls() {
   document.querySelector('#filters-form').addEventListener('submit', event => event.preventDefault());
   for (const [field, control] of Object.entries(controls)) {
     control.addEventListener(field === 'q' ? 'input' : 'change', () => {
-      state[field] = control.value.trim();
+      state[field] = field === 'q' ? control.value.slice(0, 160) : control.value;
       updateView(field === 'q');
     });
   }
   document.querySelector('#reset').addEventListener('click', resetFilters);
   document.querySelector('#empty-reset').addEventListener('click', resetFilters);
+  document.querySelector('#mobile-filter-toggle').addEventListener('click', event => {
+    const expanded = document.querySelector('.filters').classList.toggle('is-expanded');
+    event.currentTarget.setAttribute('aria-expanded', String(expanded));
+    document.querySelector('#mobile-filter-icon').textContent = expanded ? '−' : '+';
+  });
   for (const button of document.querySelectorAll('[data-preset]')) {
     button.addEventListener('click', () => {
       state = defaultState();

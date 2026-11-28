@@ -35,10 +35,11 @@
 
     <div class="workspace">
       <aside class="filters" aria-labelledby="filter-heading">
+        <button type="button" id="mobile-filter-toggle" class="mobile-filter-toggle" aria-expanded="false" aria-controls="filters-form"><span id="mobile-filter-label">Filter offers</span><span id="mobile-filter-icon" aria-hidden="true">+</span></button>
         <form id="filters-form" role="search">
           <div class="filter-heading"><h2 id="filter-heading">Find your deal</h2><button type="button" id="reset" class="text-button">Reset</button></div>
           <label class="field-label" for="search">SEARCH THE LEDGER</label>
-          <div class="search-field"><span aria-hidden="true">⌕</span><input id="search" name="q" type="search" placeholder="Product, brand, store…" autocomplete="off"></div>
+          <div class="search-field"><span aria-hidden="true">⌕</span><input id="search" name="q" type="search" placeholder="Product, brand, store…" maxlength="160" autocomplete="off"></div>
           <label class="field-label" for="category">CATEGORY</label>
           <select id="category" name="category"><option value="">All categories</option></select>
           <label class="field-label" for="store">STORE</label>

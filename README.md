@@ -26,6 +26,9 @@ Search product names, stores or categories. Combine category, store and minimum
 discount filters, then order the results by listed discount, ascending price,
 descending price or name. The URL keeps the controls so a view can be bookmarked,
 shared or restored with browser history. Reset returns to the complete ledger.
+On phones, “Filter offers” expands the same controls above the results, keeping
+the initial view focused on prices. Removing a filter returns keyboard focus to
+its control. Search accepts multiple words as you type, including spaces.
 
 ## Price evidence
 
