@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clear Black Friday ledger: 57 sourced offers, six stores, and honest price context. Search and compare a local price snapshot.">
+  <title>Deal Ledger — Black Friday, with receipts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bf3827'/%3E%3Cpath d='M9 8v16h14M14 8v11h9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to deals</a>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="Deal Ledger home"><span class="brand-icon" aria-hidden="true">↘</span> deal<span>ledger</span><span class="brand-period">.</span></a>
+    <span class="header-caption">Less noise. More price context.</span>
+    <a class="method-link" href="#method">How we read a deal <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="red-dot" aria-hidden="true"></span> THE BLACK FRIDAY LEDGER / 2026</p>
+        <h1 id="page-title">Good prices.<br><span>Clear evidence.</span></h1>
+        <p class="hero-description">A considered shortlist, with the numbers behind every offer.</p>
+      </div>
+      <div class="snapshot">
+        <p class="edition">PRICE SNAPSHOT <span>№ 01</span></p>
+        <div class="snapshot-stats"><div><strong id="total-deals">57</strong><span>offers</span></div><div><strong id="total-stores">6</strong><span>stores</span></div><div><strong id="total-categories">10</strong><span>categories</span></div></div>
+        <p>Source checked <time datetime="2026-11-28T04:27:20Z">28 Nov 2026 · 04:27 UTC</time></p>
+      </div>
+    </section>
+
+    <div class="evidence-notice"><span class="notice-mark" aria-hidden="true">i</span><p><strong>A price cut is a starting point.</strong> Reference prices come from the cited source; price history and live stock are unverified.</p></div>
+
+    <div class="workspace">
+      <aside class="filters" aria-labelledby="filter-heading">
+        <form id="filters-form" role="search">
+          <div class="filter-heading"><h2 id="filter-heading">Find your deal</h2><button type="button" id="reset" class="text-button">Reset</button></div>
+          <label class="field-label" for="search">SEARCH THE LEDGER</label>
+          <div class="search-field"><span aria-hidden="true">⌕</span><input id="search" name="q" type="search" placeholder="Product, brand, store…" autocomplete="off"></div>
+          <label class="field-label" for="category">CATEGORY</label>
+          <select id="category" name="category"><option value="">All categories</option></select>
+          <label class="field-label" for="store">STORE</label>
+          <select id="store" name="store"><option value="">All stores</option></select>
+          <label class="field-label" for="discount">MINIMUM LISTED DISCOUNT</label>
+          <select id="discount" name="discount">
+            <option value="0">Any discount</option>
+            <option value="20">20% or more</option>
+            <option value="30">30% or more</option>
+            <option value="40">40% or more</option>
+            <option value="50">50% or more</option>
+            <option value="60">60% or more</option>
+          </select>
+          <div class="quick-views"><p class="field-label">A PLACE TO START</p><button type="button" data-preset="audio">Audio, 30%+ <span aria-hidden="true">↗</span></button><button type="button" data-preset="under50">Under $50 <span aria-hidden="true">↗</span></button><button type="button" data-preset="bigcuts">50%+ reductions <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <div class="sidebar-note"><span aria-hidden="true">↘</span><p>Keep the receipt.<br><strong>Check the exact model and final price at the store.</strong></p></div>
+      </aside>
+
+      <section class="deal-section" aria-labelledby="results-heading">
+        <div class="results-toolbar" id="results">
+          <div><p class="eyebrow small">THE SHORTLIST</p><h2 id="results-heading"><span id="result-count">57</span> <span id="result-label">offers to explore</span></h2></div>
+          <div class="sort-field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="discount">Biggest discount</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option></select></div>
+        </div>
+        <p id="result-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="active-filters" class="active-filters" aria-label="Active filters"></div>
+        <div id="deal-grid" class="deal-grid" aria-busy="true"><p class="loading-message">Reading the local price ledger…</p></div>
+        <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>No matching offers</h3><p>Try a broader search or remove a filter.</p><button type="button" id="empty-reset" class="primary-button">Show all 57 offers</button></div>
+        <p id="load-error" class="load-error" role="alert" hidden>The local ledger could not be loaded. Serve the app folder over HTTP and reload this page.</p>
+        <noscript><p class="load-error">Enable JavaScript to search and display the local offer data. No account or external service is required.</p></noscript>
+        <div class="list-end"><span aria-hidden="true">◇</span><p>Every offer has a source. Every price deserves a second look.</p><a href="#page-title">Back to top ↑</a></div>
+      </section>
+    </div>
+
+    <section id="method" class="method" aria-labelledby="method-heading">
+      <div><p class="eyebrow small">READING THE NUMBERS</p><h2 id="method-heading">The receipt behind<br>the reduction.</h2></div>
+      <div><h3>01 / A sourced snapshot</h3><p>All 57 offers cite CNET's Black Friday 2026 roundup and retain the original research time, 28 November at 04:27:20 UTC. This edition preserves that recorded snapshot; it does not refresh prices or check inventory.</p></div>
+      <div><h3>02 / A reference, with context</h3><p>“Ref.” is the source's comparison price, not independently verified everyday pricing. Discounts are rounded. A large reduction may reflect an inflated reference; a small one may be a routine sale. No historical-low claim is made.</p></div>
+      <div><h3>03 / Check before checkout</h3><p>Follow the store link to verify the exact variant, current price, shipping and offer conditions. Open “Price evidence” for the citation and recorded note. Links may retain the source's referral parameters.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="footer-brand">deal ledger.</span><p>An independent price notebook · USD · Black Friday 2026</p><span>Small site. Considered choices.</span></footer>
+</body>
+</html>
